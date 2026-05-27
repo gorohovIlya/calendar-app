@@ -2,23 +2,19 @@
 
 session_start();
 
-// Автозагрузка классов с учетом структуры папок
 spl_autoload_register(function ($className) {
-    // Сначала ищем в папке models
     $modelFile = __DIR__ . '/models/' . $className . '.php';
     if (file_exists($modelFile)) {
         require_once $modelFile;
         return;
     }
     
-    // Затем в папке controllers
     $controllerFile = __DIR__ . '/controllers/' . $className . '.php';
     if (file_exists($controllerFile)) {
         require_once $controllerFile;
         return;
     }
     
-    // Затем в корневой папке
     $rootFile = __DIR__ . '/' . $className . '.php';
     if (file_exists($rootFile)) {
         require_once $rootFile;
@@ -26,12 +22,9 @@ spl_autoload_register(function ($className) {
     }
 });
 
-// Определение действия из параметра action
 $action = $_GET['action'] ?? 'main';
 
-// Маршрутизация
 switch ($action) {
-    // Auth routes
     case 'login':
         $controller = new AuthController();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -55,7 +48,6 @@ switch ($action) {
         $controller->logout();
         break;
     
-    // Event routes
     case 'main':
         $controller = new EventController();
         $controller->index();
